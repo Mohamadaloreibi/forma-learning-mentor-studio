@@ -39,3 +39,8 @@
 - [x] Add accessible Light/Dark/System controls to public and app headers and mobile menus.
 - [x] Persist theme choice, respond to system changes, and prevent initial theme flashes.
 - [x] Verify both themes, forms/modals, logo contrast, mobile layouts, and existing workflows.
+## Pre-launch update
+- [x] Development status, Join the waitlist / Explore demo CTAs across the public site.
+- [x] /waitlist with private storage, duplicate prevention, spam checks; /privacy page.
+- [x] Eight planned modules with preview panels and Register interest.
+- [x] Public website / Interactive demo / Private early access distinction.

@@ -145,7 +145,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
-  const isPublic = ["/home", "/product", "/solutions", "/about", "/contact"].includes(
+  const isPublic = ["/home", "/product", "/solutions", "/about", "/contact", "/waitlist", "/privacy"].includes(
     pathname.replace(/\/$/, ""),
   );
 

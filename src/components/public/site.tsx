@@ -44,8 +44,8 @@ export function PublicShell({ children }: { children: ReactNode }) {
           <ThemeControl />
         </div>
         <Button asChild variant="outline" className="public-header-cta">
-          <Link to="/">
-            Explore Lerafy <ArrowUpRight />
+          <Link to="/waitlist">
+            Join the waitlist <ArrowUpRight />
           </Link>
         </Button>
         <Button
@@ -84,6 +84,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+          <Link to="/privacy">Privacy</Link>
           <span>Learn. Build. Grow.</span>
         </div>
         <p className="public-disclaimer">
@@ -98,13 +99,13 @@ export function PublicActions() {
   return (
     <div className="public-actions">
       <Button asChild className="public-primary" size="lg">
-        <Link to="/">
-          Explore Lerafy <ArrowUpRight />
+        <Link to="/waitlist">
+          Join the waitlist <ArrowUpRight />
         </Link>
       </Button>
       <Button asChild variant="ghost" size="lg" className="public-secondary">
-        <Link to="/contact">
-          Get Early Access <ArrowRight />
+        <Link to="/">
+          Explore demo <ArrowRight />
         </Link>
       </Button>
     </div>

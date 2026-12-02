@@ -42,6 +42,43 @@ export type Database = {
         }
         Relationships: []
       }
+      waitlist_signups: {
+        Row: {
+          company: string | null
+          company_size: string | null
+          created_at: string
+          early_tester: boolean
+          email: string
+          full_name: string
+          id: string
+          interest: string | null
+          job_role: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string | null
+          company_size?: string | null
+          created_at?: string
+          early_tester?: boolean
+          email: string
+          full_name: string
+          id?: string
+          interest?: string | null
+          job_role?: string | null
+        }
+        Update: {
+          company?: string | null
+          company_size?: string | null
+          created_at?: string
+          early_tester?: boolean
+          email?: string
+          full_name?: string
+          id?: string
+          interest?: string | null
+          job_role?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

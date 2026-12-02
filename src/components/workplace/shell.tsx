@@ -22,7 +22,11 @@ import {
   Command,
   Check,
   HelpCircle,
+  Compass,
+  FlaskConical,
+  Store,
 } from "lucide-react";
+import { plannedModules } from "@/lib/roadmap";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -36,13 +40,16 @@ const navigation = [
   { to: "/studio" as const, label: "Agent Studio", icon: Blocks },
   { to: "/agents" as const, label: "My Agents", icon: Bot },
 ];
-const future = [
-  ["Workflow Studio", Workflow],
-  ["Knowledge Hub", FolderClosed],
-  ["AgentGuard", ShieldCheck],
-  ["AI Skills Passport", Award],
-  ["Impact Dashboard", ChartNoAxesCombined],
-] as const;
+const futureIcons = {
+  "Lerafy Discover": Compass,
+  "AI Skills Passport": Award,
+  "AI Playground": FlaskConical,
+  "Workflow Studio": Workflow,
+  "Lerafy Company Brain": FolderClosed,
+  "Lerafy Guard": ShieldCheck,
+  "Lerafy Intelligence": ChartNoAxesCombined,
+  "Lerafy Exchange": Store,
+} as Record<string, typeof Workflow>;
 export function WorkplaceShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const { profile, preferences } = useWorkplace();
@@ -89,17 +96,21 @@ export function WorkplaceShell({ children }: { children: ReactNode }) {
           <p className="nav-caption">
             WHAT’S NEXT <span>COMING SOON</span>
           </p>
-          {future.map(([label, Icon]) => (
-            <Button
-              variant="navigation"
-              className="nav-link future-link"
-              key={label}
-              onClick={() => setComing(label)}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-            </Button>
-          ))}
+          {plannedModules.map(({ name }) => {
+            const Icon = futureIcons[name] ?? Workflow;
+            return (
+              <Button
+                variant="navigation"
+                className="nav-link future-link"
+                key={name}
+                aria-label={`${name} (planned)`}
+                onClick={() => setComing(name)}
+              >
+                <Icon size={18} />
+                <span>{name}</span>
+              </Button>
+            );
+          })}
         </div>
         <div className="sidebar-bottom">
           <div className="workspace-mobile-theme">
@@ -268,13 +279,47 @@ export function WorkplaceShell({ children }: { children: ReactNode }) {
       </Dialog>
       <Dialog open={!!coming} onOpenChange={() => setComing("")}>
         <DialogContent>
-          <DialogTitle>{coming}</DialogTitle>
-          <DialogDescription>
-            {coming === "Workspace support"
-              ? "For this fictional workspace, explore the Academy or ask your AI Mentor."
-              : "Coming soon to Lerafy. This module is part of the future roadmap and is not available in this prototype."}
-          </DialogDescription>
-          <Button onClick={() => setComing("")}>Got it</Button>
+          {(() => {
+            const planned = plannedModules.find((m) => m.name === coming);
+            if (!planned)
+              return (
+                <>
+                  <DialogTitle>{coming}</DialogTitle>
+                  <DialogDescription>
+                    For this fictional workspace, explore the Academy or ask your AI Mentor.
+                  </DialogDescription>
+                  <Button onClick={() => setComing("")}>Got it</Button>
+                </>
+              );
+            return (
+              <div className="planned-preview">
+                <span className="planned-status">PLANNED · NOT AVAILABLE IN THE PROTOTYPE</span>
+                <DialogTitle>{planned.name}</DialogTitle>
+                <DialogDescription>{planned.summary}</DialogDescription>
+                <p className="planned-label">Potential use cases</p>
+                <ul>
+                  {planned.useCases.map((u) => (
+                    <li key={u}>
+                      <Check size={15} /> {u}
+                    </li>
+                  ))}
+                </ul>
+                <p className="planned-note">
+                  This module is on the Lerafy roadmap. Its scope may change before release.
+                </p>
+                <div className="planned-actions">
+                  <Button variant="outline" onClick={() => setComing("")}>
+                    Close
+                  </Button>
+                  <Button asChild>
+                    <Link to="/waitlist" onClick={() => setComing("")}>
+                      Register interest <ArrowUpRight />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            );
+          })()}
         </DialogContent>
       </Dialog>
     </div>

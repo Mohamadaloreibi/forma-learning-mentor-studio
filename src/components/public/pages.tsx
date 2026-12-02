@@ -171,11 +171,52 @@ export function TrustSection() {
     </section>
   );
 }
+const experiences = [
+  {
+    name: "Public website",
+    status: "AVAILABLE",
+    text: "Product information, our direction, and the waitlist. You are here.",
+  },
+  {
+    name: "Interactive demo",
+    status: "AVAILABLE · FICTIONAL DATA",
+    text: "The Lerafy workspace with fictional people and simulated responses. Nothing you try there is real or saved.",
+  },
+  {
+    name: "Private early access",
+    status: "PLANNED · INVITATION ONLY",
+    text: "A future environment for selected people and organisations. Join the waitlist to be considered.",
+  },
+] as const;
+export function ExperienceSection() {
+  return (
+    <section className="public-experiences">
+      <div className="public-section-heading">
+        <span className="public-kicker">THREE WAYS TO MEET LERAFY</span>
+        <h2>Where things stand.</h2>
+      </div>
+      <div className="trust-columns experience-columns">
+        {experiences.map((e) => (
+          <div key={e.name}>
+            <span className={e.status.startsWith("PLANNED") ? "public-badge planned" : "public-badge"}>
+              {e.status}
+            </span>
+            <h3>{e.name}</h3>
+            <p>{e.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 export function HomePage() {
   return (
     <>
       <section className="public-hero">
         <div className="public-hero-heading">
+          <span className="public-status">
+            <i /> Currently in development
+          </span>
           <span className="public-kicker">LERAFY / THE CONNECTED AI WORKPLACE</span>
           <h1>
             Learn. Build.
@@ -232,6 +273,7 @@ export function HomePage() {
       <ConnectedProduct />
       <PlannedWorkflows />
       <TrustSection />
+      <ExperienceSection />
       <PublicClosing />
     </>
   );
@@ -259,6 +301,7 @@ export function ProductPage() {
       <ProductStory />
       <PlannedWorkflows />
       <TrustSection />
+      <ExperienceSection />
       <PublicClosing />
     </>
   );
@@ -460,8 +503,8 @@ export function ContactPage() {
             come <em>next?</em>
           </h1>
           <p>
-            Interested in early access, or exploring what Lerafy could mean for your team? Send a
-            note.
+            Exploring what Lerafy could mean for your team? Send a note. For launch updates,{" "}
+            <Link to="/waitlist">join the waitlist</Link>.
           </p>
           <div className="contact-note">
             <span className="public-badge">LET’S CONNECT</span>

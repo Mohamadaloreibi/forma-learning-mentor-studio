@@ -40,3 +40,4 @@ use the editor.
 - Keep public product scenes browser-only and fictional; save validated contact and early-access enquiries via an insert-only server function to a service-role-only Cloud table for private owner review in Lovable Database, separate from demo workplace state.
 - Use shared BrandLogo and BrandSymbol components backed by uploaded asset pointers, with light/dark lettering variants and a local small favicon; this keeps branding consistent without duplicating or redrawing artwork.
 - Mount next-themes in the root shell with class-based Light/Dark/System selection and pre-hydration initialization; share one theme preference across public and workplace pages, and switch logo assets through CSS to avoid hydration flashes.
+- Store pre-launch waitlist sign-ups via an insert-only server function into a service-role-only table with a case-insensitive unique email; honeypot and minimum fill-time checks run server-side.
